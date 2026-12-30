@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Lucas Guarieiro</title>
+<meta name="claude:search" content="Portfólio pessoal de Lucas Guarieiro com sistemas web, ferramentas de TI, automações e sites. Traz projetos em destaque, uma lista dos demais, miniaturas de propostas de sites e as tecnologias usadas. Página de apresentação profissional, tipo currículo de projetos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: abertura tipográfica, destaques em linhas largas, índice em colunas, galeria de sites */
+:root{
+  --paper:#f3f5fa; --card:#ffffff; --ink:#151b30; --muted:#545d76; --line:#d5dbea;
+  --accent:#2b46d9; --spark:#e2542c;
+  --ok:#23875a; --warn:#d9a514; --high:#e27225; --crit:#cc3340;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10142a; --card:#181e39; --ink:#e9ecf8; --muted:#a3acca; --line:#2c3458;
+    --accent:#8d9dff; --spark:#ff845c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10142a; --card:#181e39; --ink:#e9ecf8; --muted:#a3acca; --line:#2c3458;
+  --accent:#8d9dff; --spark:#ff845c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+.wrap{max-width:1080px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1}
+
+header{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{font:800 20px var(--display)}
+.brand i{font-style:normal;color:var(--spark)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--ink)}
+
+.hero{padding-top:72px;padding-bottom:64px}
+h1{font-size:clamp(38px,7vw,76px);font-weight:800;letter-spacing:-.02em;max-width:15ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:22px;max-width:60ch;font-size:20px;color:var(--muted)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:2px solid var(--ink)}
+.totals a{display:block;padding:14px 16px 0 0;color:var(--ink);text-decoration:none}
+.totals b{display:block;font:800 clamp(34px,5vw,52px)/1 var(--display);font-variant-numeric:tabular-nums}
+.totals span{color:var(--muted)}
+.totals a:hover b{color:var(--accent)}
+
+section{padding-top:64px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700}
+.sub{margin-top:8px;color:var(--muted);max-width:60ch}
+
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
+.feature>*{min-width:0}
+.feature h3{font-size:27px;font-weight:700}
+.feature p{margin-top:10px;max-width:58ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;list-style:none}
+.tags li{font:400 13px var(--mono);border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.panel{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.panel h4{font:600 16px var(--body);color:var(--muted);margin-bottom:14px}
+
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);font:500 14px/24px var(--mono);color:var(--spark);width:14px;flex:none}
+
+.meter{display:grid;grid-template-columns:75fr 15fr 10fr 12fr;gap:3px;height:22px}
+.meter i:nth-child(1){background:var(--ok);border-radius:4px 0 0 4px}
+.meter i:nth-child(2){background:var(--warn)}
+.meter i:nth-child(3){background:var(--high)}
+.meter i:nth-child(4){background:var(--crit);border-radius:0 4px 4px 0}
+.legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:16px;font-size:15px}
+.legend li{display:flex;gap:8px;align-items:center}
+.legend li::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}
+
+.mods{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.mods li{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px}
+
+.index{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:28px}
+.item{padding:20px 0;border-top:1px solid var(--line)}
+.item h3{font-size:20px;font-weight:700}
+.item p{margin-top:6px;color:var(--muted)}
+.item small{display:block;margin-top:8px;font:400 13px var(--mono);color:var(--accent)}
+
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;margin-top:28px}
+figure{min-width:0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+figcaption{margin-top:10px;line-height:1.35}
+figcaption b{display:block;font:700 17px var(--display)}
+figcaption span{color:var(--muted);font-size:15px}
+
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.stack h3{font-size:19px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.stack ul{list-style:none;margin-top:10px}
+.stack li{padding:3px 0}
+
+footer{margin-top:80px;padding-top:40px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--muted)}
+footer h2{color:var(--ink)}
+.contacts{list-style:none;margin:18px 0 36px}
+.contacts li{display:flex;flex-wrap:wrap;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.contacts span{width:90px;flex:none}
+.contacts a{min-width:0;overflow-wrap:anywhere;font-weight:600}
+
+@media (max-width:820px){
+  .feature{grid-template-columns:1fr;gap:20px}
+  .sites{grid-template-columns:repeat(2,1fr)}
+  .stack{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .index,.sites{grid-template-columns:1fr}
+  .totals{grid-template-columns:1fr}
+  .totals a{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+  .hero{padding-top:44px}
+}
+@page{size:A4;margin:10mm 6mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --paper:#ffffff; --card:#ffffff; --ink:#151b30; --muted:#545d76; --line:#d5dbea;
+    --accent:#2b46d9; --spark:#e2542c; color-scheme:light;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:14px}
+  nav{display:none}
+  h1{font-size:44px}
+  h2,h3{break-after:avoid}
+  .hero{padding-top:28px;padding-bottom:12px}
+  .totals{grid-template-columns:repeat(3,1fr);margin-top:24px}
+  .totals a{display:block;border-bottom:0}
+  section{padding-top:32px}
+  .feature{grid-template-columns:1.15fr 1fr;gap:24px;padding:20px 0}
+  .index{grid-template-columns:repeat(2,1fr)}
+  .sites{grid-template-columns:repeat(3,1fr);gap:18px 14px}
+  .stack{grid-template-columns:repeat(3,1fr)}
+  .feature,.item,figure,.stack>div,footer{break-inside:avoid}
+  footer{margin-top:16px;padding-top:16px;padding-bottom:0}
+  .contacts{margin:8px 0 12px}
+  .contacts li{padding:5px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">Lucas Guarieiro<i>.</i></div>
+  <nav>
+    <a href="#destaques">Destaques</a>
+    <a href="#sistemas">Sistemas</a>
+    <a href="#ti">TI e automação</a>
+    <a href="#sites">Sites</a>
+    <a href="#tecnologias">Tecnologias</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Transformo rotina de trabalho em <em>sistema que funciona</em>.</h1>
+  <p class="lead">Desenvolvo sistemas web, integrações e automações de TI para problemas do dia a dia: admissão de gente, orçamento, limpeza de postos, desligamento de usuários, monitoramento de servidores. Também desenho sites para negócios locais.</p>
+  <div class="totals">
+    <a href="#sistemas"><b>18</b><span>sistemas e ferramentas</span></a>
+    <a href="#sites"><b>1</b><span>site institucional</span></a>
+    <a href="#propostas"><b>7</b><span>propostas de sites</span></a>
+  </div>
+</div>
+
+<section class="wrap" id="destaques">
+  <h2>Destaques</h2>
+
+  <article class="feature">
+    <div>
+      <h3>Plataforma de RH e Departamento Pessoal</h3>
+      <p>Concentra o ciclo do colaborador, da admissão à avaliação de experiência. Tem permissão por tela e por base, registro de auditoria, login com conta Microsoft e pode ser instalada no celular como aplicativo.</p>
+      <ul class="tags"><li>PHP</li><li>MySQL</li><li>PWA</li><li>Entra ID</li><li>Senior</li><li>NEXTI</li></ul>
+    </div>
+    <div class="panel">
+      <h4>Módulos</h4>
+      <ul class="mods"><li>Admissões</li><li>Crachás</li><li>Atestados</li><li>Integração</li><li>Experiência</li><li>PCD</li><li>Cartas</li><li>Relatórios</li></ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div>
+      <h3>Controle orçamentário por departamento</h3>
+      <p>Compara o previsto com o realizado mês a mês, controla notas, boletos, parcelas e guias de pagamento e envia relatório por e-mail. Lê notas fiscais em PDF com IA para preencher a guia e tem um assistente que responde dúvidas de uso.</p>
+      <ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap 5</li><li>Claude API</li><li>n8n</li></ul>
+    </div>
+    <div class="panel">
+      <h4>Semáforo do orçamento</h4>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ul class="legend">
+        <li style="--c:var(--ok)">Abaixo de 75%</li>
+        <li style="--c:var(--warn)">75% a 89%</li>
+        <li style="--c:var(--high)">90% a 99%</li>
+        <li style="--c:var(--crit)">100% ou mais</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div>
+      <h3>Controle de frequência de limpeza por QR Code</h3>
+      <p>Substitui o checklist de papel. A equipe registra cada execução lendo o QR do ambiente, e qualquer visitante pode usar o mesmo código para abrir uma reclamação ou sugestão. O cliente acompanha por painéis e relatórios.</p>
+      <ul class="tags"><li>PHP</li><li>MySQL</li><li>QR Code</li><li>Geolocalização</li></ul>
+    </div>
+    <div class="panel">
+      <h4>Do papel ao registro rastreável</h4>
+      <ol class="steps">
+        <li>Ler o QR Code fixado no ambiente</li>
+        <li>Identificar-se pelo crachá ou PIN</li>
+        <li>Registrar a tarefa executada</li>
+        <li>Cliente vê o histórico no relatório</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div>
+      <h3>Desligamento de usuários em um fluxo só</h3>
+      <p>A TI desativa a conta sem abrir o controlador de domínio. O sistema protege a caixa de e-mail antes de mexer na licença, guarda o histórico, permite reativar e tem modo de simulação para testar sem gravar nada.</p>
+      <ul class="tags"><li>PHP</li><li>PowerShell</li><li>Active Directory</li><li>Exchange Online</li><li>Microsoft Graph</li></ul>
+    </div>
+    <div class="panel">
+      <h4>A ordem que protege os dados</h4>
+      <ol class="steps">
+        <li>Conferir travas de segurança</li>
+        <li>Desabilitar a conta no Active Directory</li>
+        <li>Converter a caixa em compartilhada</li>
+        <li>Remover a licença do Microsoft 365</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<section class="wrap" id="sistemas">
+  <h2>Sistemas de negócio</h2>
+  <div class="index">
+    <div class="item"><h3>CRM de facilities</h3><p>Atendimentos numerados, devolutivas avaliadas por supervisores em 24h, tarefas com prazo, planos de ação e linha do tempo.</p><small>PHP · MySQL · SSO Microsoft</small></div>
+    <div class="item"><h3>Solicitações de compra</h3><p>Pedidos de produtos por cliente, com aprovação, limites, reajuste de preços, calendário e sincronização de cadastros.</p><small>PHP · MySQL · PWA</small></div>
+    <div class="item"><h3>Controle de EPI e documentos</h3><p>Almoxarifado de EPI, EPC, uniformes e materiais, mais alertas de validade de documentos e exames.</p><small>PHP · MySQL</small></div>
+    <div class="item"><h3>API de Certificados de Aprovação</h3><p>Cópia diária e pesquisável da base pública de CAs de EPI, com histórico de alterações, alertas de vencimento e API documentada.</p><small>Laravel · MySQL · REST</small></div>
+    <div class="item"><h3>Integração ERP e ponto</h3><p>Painéis que mostram pendências entre o sistema de folha e o de ponto, com sincronização de colaboradores, postos, clientes e marcações.</p><small>PHP · SQL Server · API NEXTI</small></div>
+    <div class="item"><h3>Consulta de ex-colaborador</h3><p>Recrutamento verifica se o candidato já trabalhou na empresa, direto no histórico do sistema de folha, inclusive em home office.</p><small>PHP · SOAP Senior HCM</small></div>
+    <div class="item"><h3>Canal de sugestões</h3><p>Formulário anônimo ou identificado, com protocolo para acompanhar, painel de tratativa e relatórios.</p><small>PHP · MySQL · PHPMailer</small></div>
+    <div class="item"><h3>Consulta de títulos no ERP</h3><p>Busca e exportação para Excel de títulos de folga e férias trabalhadas, por período, colaborador e situação.</p><small>PHP · SQL Server · Sapiens</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="ti">
+  <h2>TI e automação</h2>
+  <div class="index">
+    <div class="item"><h3>Painel de TI unificado</h3><p>Três sistemas antigos reunidos em um: biometria, ativos, máquinas, rede, telefones e usuários.</p><small>PHP · MySQL · LDAP</small></div>
+    <div class="item"><h3>Monitor de infraestrutura</h3><p>Ping, CPU, memória e disco de servidores Windows sem instalar agente, com alertas por e-mail e Teams e aba de chamados.</p><small>PHP · Python · WinRM · GLPI</small></div>
+    <div class="item"><h3>Simulação de phishing</h3><p>Campanhas internas de conscientização com link individual, medição de cliques, histórico comparável e cartilha com quiz.</p><small>PHP · MySQL · SMTP · Entra ID</small></div>
+    <div class="item"><h3>Checklist inverso de manutenção</h3><p>Rotina semanal de verificação de servidores e serviços: confirma o que está normal com um clique e detalha só o problema.</p><small>PHP · MySQL</small></div>
+    <div class="item"><h3>Otimizador para Windows</h3><p>Aplicativo de desktop com monitoramento, limpeza, arquivos duplicados, inicialização, serviços, registro e instalador próprio.</p><small>C# · .NET 8 · WPF</small></div>
+    <div class="item"><h3>Gerador de assinaturas de e-mail</h3><p>A pessoa preenche nome, cargo e telefone, vê a prévia e baixa a assinatura pronta.</p><small>HTML · CSS · JavaScript</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="sites">
+  <h2>Site institucional</h2>
+  <div class="index">
+    <div class="item"><h3>Site de empresa de facilities, sem WordPress</h3><p>Páginas de serviços e certificações, blog com 296 artigos migrados, formulários, canal de denúncia anônimo e painel para a equipe editar.</p><small>PHP · MySQL · SEO</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="propostas">
+  <h2>Propostas de sites</h2>
+  <p class="sub">Estudos de design para negócios de Guarulhos e região. São propostas de apresentação, com textos e preços de exemplo onde faltava confirmação.</p>
+  <div class="sites">
+    <figure><img src="img/bigbrothers.jpg" width="800" height="500" alt="Tela inicial da proposta para a borracharia Bigbrothers, com um pneu em destaque"><figcaption><b>Bigbrothers</b><span>Borracharia</span></figcaption></figure>
+    <figure><img src="img/barber_of_dreams.jpg" width="800" height="500" alt="Tela inicial da proposta para a barbearia Barber Of Dreams, com poste de barbeiro"><figcaption><b>Barber Of Dreams</b><span>Barbearia</span></figcaption></figure>
+    <figure><img src="img/izzy_store.jpg" width="800" height="500" alt="Tela inicial da proposta para a Izzy Store, com celulares em fundo escuro"><figcaption><b>Izzy Store</b><span>Produtos Apple</span></figcaption></figure>
+    <figure><img src="img/rocklaser.jpg" width="800" height="500" alt="Tela inicial da proposta para a Rock Laser Games, em azul e verde-limão com consoles"><figcaption><b>Rock Laser Games</b><span>Loja de games</span></figcaption></figure>
+    <figure><img src="img/brenda_felix.jpg" width="800" height="500" alt="Tela inicial da proposta para a personal trainer Brenda Felix"><figcaption><b>Brenda Felix</b><span>Personal trainer</span></figcaption></figure>
+    <figure><img src="img/ge_costa.jpg" width="800" height="500" alt="Tela inicial da proposta para o eletricista GE Costa, com um quadro de circuitos"><figcaption><b>GE Costa</b><span>Eletricista</span></figcaption></figure>
+    <figure><img src="img/jardinagem_mineiro.jpg" width="800" height="500" alt="Tela inicial da proposta para a Jardinagem e Paisagismo Mineiro, com planta de um jardim"><figcaption><b>Mineiro</b><span>Jardinagem e paisagismo</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="tecnologias">
+  <h2>Tecnologias</h2>
+  <p class="sub">Trabalho com apoio de IA (Claude Code) no desenvolvimento, da especificação à revisão.</p>
+  <div class="stack">
+    <div><h3>Desenvolvimento</h3><ul><li>PHP puro e Laravel</li><li>JavaScript, HTML e CSS</li><li>Bootstrap 5 e PWA</li><li>C#, .NET 8 e WPF</li><li>Python e PowerShell</li></ul></div>
+    <div><h3>Dados e integrações</h3><ul><li>MySQL, MariaDB, SQL Server, SQLite</li><li>Senior HCM e ERP Sapiens</li><li>NEXTI e Appoio</li><li>APIs REST e SOAP</li><li>Claude API e n8n</li></ul></div>
+    <div><h3>Infraestrutura</h3><ul><li>Active Directory e LDAP</li><li>Microsoft 365, Entra ID, Graph</li><li>Exchange Online e Teams</li><li>Apache em Linux e Windows Server</li><li>GLPI</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" id="contato">
+  <h2>Contato</h2>
+  <ul class="contacts">
+    <li><span>E-mail</span><a href="mailto:lucasguarieiro0@gmail.com">lucasguarieiro0@gmail.com</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/5511987948806" target="_blank" rel="noopener">(11) 98794-8806</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lucas-guarieiro-da-silva-939a76241/" target="_blank" rel="noopener">lucas-guarieiro-da-silva-939a76241</a></li>
+  </ul>
+  <p>Lucas Guarieiro · Portfólio de projetos · 2026</p>
+</footer>
+</body>
+</html>
